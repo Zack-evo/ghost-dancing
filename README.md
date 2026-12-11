@@ -6,6 +6,19 @@ animation — fitted to your window, in shades of white or your theme's accent.
 A single bash script with no dependencies beyond `bash`, `base64`, `gzip` and
 `awk`. The 235 frames are embedded in the file.
 
+## Demo
+
+Ghost beside a music player — the band sweeping down over the ghost while the
+player scrolls:
+
+![ghost-dancing next to a music player](docs/demo-music.gif)
+
+Two colour schemes side by side, `-c white` and `-c blue`:
+
+![white and blue colour schemes](docs/demo-schemes.gif)
+
+Both clips are real screen recordings of the script, not mockups.
+
 ## What it does
 
 - **Fits the terminal.** Height comes from the window's row count, width from
