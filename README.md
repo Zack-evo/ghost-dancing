@@ -13,11 +13,15 @@ player scrolls:
 
 ![ghost-dancing next to a music player](docs/demo-music.gif)
 
+Several schemes at once — each pane running a different `-c` colour:
+
+![several colour schemes side by side](docs/demo-colours.gif)
+
 Two colour schemes side by side, `-c white` and `-c blue`:
 
 ![white and blue colour schemes](docs/demo-schemes.gif)
 
-Both clips are real screen recordings of the script, not mockups.
+All three clips are real screen recordings of the script, not mockups.
 
 ## What it does
 
