@@ -1,0 +1,7 @@
+# Scratch
+*.tmp
+*.log
+
+# Editor / OS
+.DS_Store
+*.swp
