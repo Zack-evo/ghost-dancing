@@ -46,7 +46,7 @@ ghost-dancing -h       # all options
 | `-f N` | frame rate | 30 |
 | `-n N` | loops before exit, `0` = forever | 0 |
 | `-m N` | rows to leave free at the bottom | 1 |
-| `-c S` | `white`, `blue`, or `#rrggbb` | white |
+| `-c S` | `white`, `blue`, `red`, `orange`, `green`, `teal`, `purple`, `yellow`, `pink`, or `#rrggbb` | white |
 | `-B F` | band height as a fraction of the ghost | 0.45 |
 | `-T N` | brightness at the band's upper edge | 215 |
 | `-d N` | brightness at the band's darkest edge | 160 |
@@ -59,6 +59,25 @@ ghost-dancing -h       # all options
 
 `NO_COLOR=1` forces plain text, and a pipe or redirect gets plain text
 automatically.
+
+### Colours
+
+```
+-c white     default, neutral grey ramp
+-c blue      the accent from your live terminal theme (DMS / kitty), not a fixed blue
+-c red       #ff6b6b      crimson, so the dark end stays red rather than clipping
+-c orange    #ff9f43      amber
+-c green     #6fcf7f
+-c teal      #4ec9b0
+-c purple    #c792ea
+-c yellow    #f5d76e
+-c pink      #f78fb3
+-c '#3fa9f5' any hex, quoted
+```
+
+Each named scheme is the bright end of the ramp. The shading keeps that hue and
+saturation and only scales lightness, so the band darkens toward the same colour
+rather than drifting to grey.
 
 ## Install
 

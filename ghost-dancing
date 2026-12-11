@@ -27,7 +27,8 @@
 #   ghost-dancing -s     one frame at the current window size, then exit
 #   ghost-dancing -h     this help
 #
-#   -c S                 colour scheme: white (default), blue, or #rrggbb
+#   -c S                 colour: white (default), blue (theme accent), red,
+#                        orange, green, teal, purple, yellow, pink, or #rrggbb
 #   -B F                 band height as a fraction of the ghost (default 0.45)
 #   -T N                 brightness at the band's upper edge (default 215)
 #   -d N                 brightness at the band's darkest lower edge (160)
@@ -102,8 +103,9 @@ $PROG — the dancing ghost, sized to the terminal
   -v N   band travel speed in rows per second (default 12)
   -o N   feather the band edges over N rows (default 0 = hard edges)
   -g N   glitch the sweep, 0-5 (default 1; 0 = even steps)
-  -c S   colour scheme: white (default), blue, or an explicit #rrggbb.
-         "blue" takes the accent from the live terminal theme.
+  -c S   colour: white (default), blue, red, orange, green, teal, purple,
+         yellow, pink, or an explicit #rrggbb. "blue" is not a fixed blue --
+         it reads the accent from the live terminal theme.
   -S     freeze the band in place
   -s     print one frame at the current window size, then exit
   -p     plain text, no colour
@@ -319,17 +321,28 @@ main() {
             ACCENT=$(theme_accent)
             [ -n "$ACCENT" ] || ACCENT=89b4fa          # theme unreadable: use it anyway
             ;;
+        # Named tints. Each is the bright end of its ramp; the shading keeps hue
+        # and saturation and only scales lightness, so one hex is the whole
+        # scheme. Chosen to stay legible on a dark background: crimson rather
+        # than pure red (which clips at the top), amber rather than lemon.
+        red|r)    BLUE=1; ACCENT=ff6b6b ;;
+        orange|o) BLUE=1; ACCENT=ff9f43 ;;
+        green|g)  BLUE=1; ACCENT=6fcf7f ;;
+        teal|t)   BLUE=1; ACCENT=4ec9b0 ;;
+        purple|p) BLUE=1; ACCENT=c792ea ;;
+        yellow|y) BLUE=1; ACCENT=f5d76e ;;
+        pink|k)   BLUE=1; ACCENT=f78fb3 ;;
         \#*)
             # Explicit accent, e.g. -c '#ff8800'
             BLUE=1
             ACCENT=${SCHEME#\#}
             case $ACCENT in
                 [0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]) ;;
-                *) printf '%s: -c needs white, blue, or #rrggbb\n' "$PROG" >&2; return 2 ;;
+                *) printf '%s: -c needs white, blue, red, orange, green, teal, purple, yellow, pink, or #rrggbb\n' "$PROG" >&2; return 2 ;;
             esac
             ;;
         *)
-            printf '%s: -c needs white, blue, or #rrggbb\n' "$PROG" >&2; return 2
+            printf '%s: -c needs white, blue, red, orange, green, teal, purple, yellow, pink, or #rrggbb\n' "$PROG" >&2; return 2
             ;;
     esac
 
